@@ -75,9 +75,26 @@ To solve all above issues, CoconutKit introduces the `HLSAnimation` class, which
 * A convenient interface which lets you play animations (also instantaneously), pause and resume them, start them at abritrary times, delay them, or create animation loops. A delegate can be registered to receive detailed information about the animation status
 * A correct behavior when the application is sent to and restored from the background
 
-Refer to the [animations](animations) wiki page for more information.
+Refer to the [animations](Animations) wiki page for more information.
 
 ### Localization
+
+Usually, users change the language of an application by opening the system preferences and changing their device language, which is a rather slow and inconvenient process. Wouldn't it be nice if users could change the language at runtime, without the need to leave the application?
+
+Fortunately, CoconutKit provides you with a way of localizing applications so that the language can be changed at runtime (the language can still be changed in the system settings if your prefer). This is achieved by having your view controllers collect their localization code in a single method, which is called at runtime as soon as a language change notification is received.
+
+Now, how do you localize an application? There are usually three approaches:
+
+* Create and maintain separate nib files, one for each language
+* Create a single nib file, and generate localized versions by running a command-line tool during the build process
+* Create a single nib file, and get it localized by binding outlets and setting texts programmatically
+
+The first approach is the shortest way to disaster and should be avoided. The second option is better, but if we want to stay compatible with CoconutKit ability to change the language at runtime, we cannot apply it, since there is no way to seamlessly switch between nibs at runtime. Localization must be therefore be made in code, and the third approach must be applied.
+
+This usually comes at a price: The code becomes cluttered with outlets defined only for localization purposes. To solve this problem, CoconutKit introduces a way to localize labels and buttons directly in nib files, using a set of reserved prefixes, without requiring any outlet to be defined.
+
+Refer to the [localization](Localization) wiki page for more information.
+
 
 
 
