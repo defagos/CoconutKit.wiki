@@ -60,6 +60,29 @@ Refer to the [Core Data extensions](Core-Data-extensions) wiki page for more inf
 
 ### Animations
 
+Animations are a perfect way to create intuitive and fluid user interfaces and, ultimately, beautiful applications which your users strive to use and love to look at. Sadly, code can become quite a nightmare to write and maintain when you want to create non-trivial animations:
+
+* Chaining animations leads to spaghetti code: If you want to chain two animations, you need to start the second animation in the end callback of the first one. This of course becomes a mess as more animations are wired together, and is a pain in the ass when you are tweaking complex animations (e.g. inserting or removing animations in the chain)
+* If you want to play some fancy animation backwards (e.g. a complex animation which displays a menu), you need to reverse all animation parameters manually (and correctly!), and chain corresponding reverse animations. Your code becomes even messier than before. Moreover, when tweaking the normal animation, you of course have to update the code of the reverse animation as well
+* On iOS 4 and 5, views controller's views can get unloaded when memory becomes scarce. If an animation was played to display a menu, for example, then you should play the same animation instantaneously when reloading the view controller's view, so that the menu state is restored. This usually means you need to have code somewhere which brings the involved views to their final state immediately. This is easy to achieve if your menu animation is made of a single animation, but can become more difficult if your animation is complex
+* UIView block-based animations and Core Animation layer-based animations are created using different approaches (though UIView-block based animations are ultimately implemented using Core Animation)
+* There is no clean interface to pause, resume or cancel an animation once it has started. Moreover, running animations are removed and restarted when an application is sent to the background, which is quite ugly and can lead to bugs which are difficult to fix
+
+To solve all above issues, CoconutKit introduces the `HLSAnimation` class, which offers the following features:
+
+* A declarative way to create animations: An animation is created in a single place. No more delegate method chaining, no more spaghetti code to write. Tweaking animations has never been easier
+* A way to combine UIView block-based animations and Core Animation layer-based animations using a unified formalism
+* A convenient interface which lets you play animations (also instantaneously), pause and resume them, start them at abritrary times, delay them, or create animation loops. A delegate can be registered to receive detailed information about the animation status
+* A correct behavior when the application is sent to and restored from the background
+
+Refer to the [animations](animations) wiki page for more information.
+
+### Localization
+
+
+
+
+
 
 
 
