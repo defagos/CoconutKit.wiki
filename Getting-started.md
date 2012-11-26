@@ -18,7 +18,7 @@ Alternatively, you can add CoconutKit using CocoaPods:
 
 Switching between both solutions is easy, you can therefore choose whichever seems the most appropriate to you and change later if needed.
 
-### Using CoconutKit binaries
+### Adding CoconutKit binaries to a project
 
 To add CoconutKit binaries to your project, proceed as follows:
 
@@ -33,7 +33,7 @@ Locate the `.staticframework` folder, and click *Add*. In both cases, be sure th
 ![Link against frameworks](images/link-against-frameworks-binaries.png)
 6. Your project should now compile and link successfully. Congratulations, you are ready to use CoconutKit!
 
-### Using CocoaPods
+### Adding CoconutKit to a project using CocoaPods
 
 To add CoconutKit to your project using CocoaPods, proceed as follows:
 
@@ -53,3 +53,20 @@ To add CoconutKit to your project using CocoaPods, proceed as follows:
 
 # Updating CoconutKit
 
+Updating CoconutKit is easy, whether you are using binaries or CocoaPods.
+
+### Updating binaries
+
+You must first remove all references to the previous versions you were using:
+
+1. In the project navigator, right-click on the CoconutKit `.staticframework` folder and remove it (when prompted, you should select *Remove References*, not *Move to Trash*)  
+![Remove references](images/remove-old-version-binaries.png)
+2. In your target settings, search for *Framework Search Paths*, and delete the entry corresponding to the CoconutKit version you just removed  
+![Remove framework search path entry](images/remove-old-framework-search-path-binaries.png)
+
+Then add CoconutKit binaries to your project again, as described above.
+
+### Updating CocoaPods
+
+1. Update the CoconutKit version declared in your project `Podfile`
+2. Run the `pod update` command
