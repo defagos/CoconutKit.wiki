@@ -95,16 +95,6 @@ This usually comes at a price: The code becomes cluttered with outlets defined o
 
 Refer to the [localization](Localization) wiki page for more information.
 
+# Adding CoconutKit to a project
 
-
-
-
-
-
-
-
-
-
-
-
-
+To get started with CoconutKit, please read the [getting started guide](Getting-started).
