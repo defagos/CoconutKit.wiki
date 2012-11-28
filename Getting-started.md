@@ -55,7 +55,7 @@ To add CoconutKit to your project using CocoaPods, proceed as follows:
 
 Updating CoconutKit is easy, whether you are using binaries or CocoaPods.
 
-### Updating binaries
+### Updating CoconutKit binaries
 
 You must first remove all references to the previous versions you were using:
 
@@ -66,7 +66,7 @@ You must first remove all references to the previous versions you were using:
 
 Then add CoconutKit binaries to your project again, as described above.
 
-### Updating CocoaPods
+### Updating CoconutKit using CocoaPods
 
 1. Update the CoconutKit version declared in your project `Podfile`
 2. Run the `pod update` command
