@@ -51,7 +51,6 @@ In this first example, we show how `HLSPlaceholderViewController` can be used to
 		```
 		
 		Note that the `super` implementation has been called first. This is required for all view lifecycle and rotation methods when subclassing `HLSPlaceholderViewController` and results in undefined behaviour if not done properly. Refer to the `HLSPlaceholderViewController` header documentation for more information.
-	
 	* A segmented control to change which view controller is displayed in the placeholder view we have just bound
 	
 4. The container view has been setup. We now need to implement a method which will be responsible of setting the view controller to be displayed in the placeholder view. This is achieved by calling one of the `HLSPlaceholderViewController` `-setInsetViewController` methods:
