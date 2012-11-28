@@ -41,8 +41,8 @@ To add CoconutKit to your project using CocoaPods, proceed as follows:
 2. Add a file called `Podfile` next to your project `.xcodeproj` directory, adding CoconutKit as dependency (version 2.0 in the example below):
 
 	```
-    	platform :ios
-    	pod 'CoconutKit', '~> 2.0'
+    platform :ios
+    pod 'CoconutKit', '~> 2.0'
 	```
 
 3. Create the CocoaPods workspace by running `pod install` from this directory
