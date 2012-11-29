@@ -188,7 +188,7 @@ Bind the two views to the `placeholderViews` outlet collection. Views in `placeh
 
 When you want to navigate between screens of content, you usually use a `UINavigationController` container. `HLSStackController` can be seen as a generic navigation controller, which allows you to push and pop view controllers with any kind of transition animation. CoconutKit stack container provides advanced view hierarchy management: You can namely insert or remove a view controller anywhere in the stack, and instantly pop to a specific view controller. As for `UINavigationController`, `HLSStackController` is not meant to be subclassed, but rather instantiated as is.
 
-#### Example: Presenting a view controller like a modal
+#### Example: Presenting a view controller like a modal (example using ARC)
 
 In this example, we use a stack controller to display a view controller like a modal. UIKit modal presentation namely suffers from several limitations, most notably:
 
@@ -253,7 +253,42 @@ Bind the close button to the following action implemented in `ModalViewControlle
 
 ### Custom transition animations
 
-### Rotation
+CoconutKit implements a set of transition animation classes (see `HLSTransition.h`), which you can use when adding a view controller to a CoconutKit container. All transitions are subclasses of `HLSTransition`. If none of them suits your needs, you can subclass `HLSTransition` yourself and implement the animation you exactly want.
+
+Subclasses must implement the following mandatory method:
+
+```objective-c
++ (NSArray *)layerAnimationStepsWithAppearingView:(UIView *)appearingView
+                                 disappearingView:(UIView *)disappearingView
+                                           inView:(UIView *)view
+                                       withBounds:(CGRect)bounds
+```
+
+This method must return an array of `HLSAnimationStep` objects describing the animation to be used when adding a view controller to a container. They can optionally implement a method to explicitly set the reverse animation to be played when removing a view controller from the container (if this method is not implemented, the insertion animation is simply played backwards):
+
+```objective-c
++ (NSArray *)reverseLayerAnimationStepsWithAppearingView:(UIView *)appearingView
+                                        disappearingView:(UIView *)disappearingView
+                                                  inView:(UIView *)view
+                                              withBounds:(CGRect)bounds
+```
+
+For more information about animations, refer to the dedicated [wiki page](Animations). Also read the `HLSTransition` header documentation to learn how container transitions must be implemented.
+
+# Autorotation
+
+Autorotation behaviour has changed with iOS 6. Prior to iOS 6, UIKit containers checked their visible child view controller to know whether rotation could occur or not. This is not the case anymore on iOS 6, and containers are now free to rotate without asking their child view controllers.
+
+When compiling an application written for iOS 5 with the iOS 6 SDK, and when run on iOS 6, some issues need to be fixed so that autorotation does not happen in a different way that when the application was run on prior iOS versions. Usually, this means subclassing UIKit containers so that they check their visible view controllers, as before. To solve such issues once for all, CoconutKit introduces on all UIKit and CoconutKit containers an `autorotationMode` property, with which you can set the behaviour you want:
+
+* `HLSAutorotationModeContainer`: The default UIKit behaviour is used (as said before, this differs between iOS versions). This is the default value
+* `HLSAutorotationModeContainerAndNoChildren`: The container only decides
+* `HLSAutorotationModeContainerAndTopChildren`: The container and its top children decide
+* `HLSAutorotationModeContainerAndAllChildren`: The container and all its children decide
+
+When children are involved, all must support the new orientation so that autorotation can occur. If children are not involved, the container will decide alone. When a CoconutKit container rotates, all child view controllers which do not match the new orientation keep an orientation they support. In the example below (taken from the CoconutKit demo project), a view controller supporting only the portrait orientation is pushed into a stack container in portrait orientation, but which can freely rotate. When the stack container is rotated into landscape orientation, the child view controller remains in portrait orientation:
+
+![Design children](images/container-children-autorotation.png)
 
 ### Using CoconutKit containers with storyboards
 
