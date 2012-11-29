@@ -4,4 +4,4 @@ This wiki is intended to give you an overview of CoconutKit, illustrated with ex
 
 If you are new to CoconutKit, proceed with the [introduction](Introduction).
 
-If you want to contribute to this wiki, you can [fork the associated repository](_access) and submit pull requests. Thank you in advance!
+If you want to contribute to this wiki, you can [fork the associated repository](https://github.com/defagos/CoconutKit/_access) and submit pull requests. Thank you in advance!
