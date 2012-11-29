@@ -57,11 +57,11 @@ Updating CoconutKit is easy, whether you are using binaries or CocoaPods.
 
 ### Updating CoconutKit binaries
 
-You must first remove all references to the previous versions you were using:
+You must first remove all references to the previous version you were using:
 
-1. In the project navigator, right-click on the CoconutKit `.staticframework` folder and remove it (when prompted, you should select *Remove References*, not *Move to Trash*)  
+1. In the project navigator, right-click on the CoconutKit `.staticframework` folder and remove it (when prompted, you should select *Remove References*, not *Move to Trash*):  
 ![Remove references](images/remove-old-version-binaries.png)
-2. In your target settings, search for *Framework Search Paths*, and delete the entry corresponding to the CoconutKit version you just removed  
+2. In your target settings, search for *Framework Search Paths*, and delete the entry corresponding to the CoconutKit version you just removed:  
 ![Remove framework search path entry](images/remove-old-framework-search-path-binaries.png)
 
 Then add CoconutKit binaries to your project again, as described above.

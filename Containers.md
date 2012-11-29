@@ -1,8 +1,8 @@
 # View controller containers
 
-On iOS, the view controller is the basic unit to help you cleanly separate your code into units with well-defined boundaries and responsibilities. When adding a screen to an application, you namely start by creating a view controller and install it somewhere within the view controller hierarchy. Managing the view controller hierarchy is (and should be) achieved using containers, which guarantee that the view controllers they present can reliably know when they are appear, disappear or rotate.
+On iOS, the view controller is an essential concept to help you cleanly separate your code into units with well-defined boundaries and responsibilities. When adding a screen to an application, you namely start by creating a view controller and install it somewhere within the view controller hierarchy. Managing the view controller hierarchy is (and should be) achieved using containers, which guarantee that the view controllers they present can reliably know when they are appear, disappear or rotate.
 
-UIKit sadly only offers a limited number of containers. When you want to display a view controller in a way that is not implemented by any of the UIKit containers, you are on your own. This is why iOS 5 introduced a containment API whose purpose is to help you write containers easily. This API is a a fraud, though, mostly because it addresses very few problems related to view controller contaiment.
+UIKit sadly only offers a limited number of containers. When you want to display a view controller in a way that is not implemented by any of the UIKit containers, you are on your own. This is why iOS 5 introduced a containment API whose purpose is to help you write containers easily. This API is very limited, though, mostly because it addresses very few problems related to view controller contaiment.
 
 To relieve you from the intricacies of view controller containment, CoconutKit therefore introduces a set of container view controllers which have been carefully implemented, and with which you will be able to manage your view controller hierarchy like never before. If this does not suffice, CoconutKit also offers a rich containment API with which you will be able to easily implement your own containers.
 
@@ -104,7 +104,7 @@ The transition between pages is achieved using one of the built-in CoconutKit 3D
     }
     ```
 
-6. Edit both `FirstViewController` and `SecondViewController` `xib`s so that their view sizes match the one of `MyTabBarController` placeholder view. Even if `HLSPlaceholderViewController` resizes the frame of its child view controllers to match the placeholder view bounds, it is better to design at the proper scale. Also add two different labels `1` and `2` in the middle of those views, with proper autoresizing mask (flexible height and width)
+6. Edit both `FirstViewController` and `SecondViewController` `xib` files so that their view sizes match the one of `MyTabBarController` placeholder view. Even if `HLSPlaceholderViewController` resizes the frame of its child view controllers to match the placeholder view bounds, it is better to design at the proper scale. Also add two different labels `1` and `2` in the middle of those views, with proper autoresizing mask (flexible height and width)
 ![Design children](images/design-child-view-controllers-placeholder-example1.png)
 7. Finally, display a `MyTabBarController` instance as root view controller of your application:
 
@@ -165,7 +165,7 @@ Bind the two views to the `placeholderViews` outlet collection. Views in `placeh
         return self;
     }
     ```
-6. Edit both `LeftViewController` and `RightViewController` `xib`s so that their view sizes match the ones of `MySplitViewController` placeholder views. Even if `HLSPlaceholderViewController` resizes the frame of its child view controllers to match the placeholder view bounds, it is better to design at the proper scale. Also add two different labels `L` and `R` in the middle of those views, with proper autoresizing mask (flexible height and width)
+6. Edit both `LeftViewController` and `RightViewController` `xib` files so that their view sizes match the ones of `MySplitViewController` placeholder views. Even if `HLSPlaceholderViewController` resizes the frame of its child view controllers to match the placeholder view bounds, it is better to design at the proper scale. Also add two different labels `L` and `R` in the middle of those views, with proper autoresizing mask (flexible height and width)
 ![Design children](images/design-child-view-controllers-placeholder-example2.png)
 7. Finally, display a `MySplitViewController` instance as root view controller of your application:
 
@@ -182,7 +182,7 @@ Bind the two views to the `placeholderViews` outlet collection. Views in `placeh
     }
     ```
     
-8. Build and run the application. Try to rotate the view and to switch between pages. If your autoresizing masks were set up properly, the labels should behave properly when rotating. Congratulations! You have implemented your own `UISplitViewController`-like container!
+8. Build and run the application, and also try to rotate the view. If your autoresizing masks were set up properly, the labels should behave properly when rotating. Congratulations! You have implemented your own `UISplitViewController`-like container!
 
 ### View controller stacking: HLSStackController
 
@@ -249,7 +249,7 @@ Bind the close button to the following action implemented in `ModalViewControlle
     }
     ```
     
-6. Build and run the application. Try to display and hide the modal and to rotate the device. If your autoresizing masks were set up properly, the buttons should behave properly when rotating. Congratulations! You have successfully used `HLSStackController`!
+6. Build and run the application. Try to display and hide the modal and to rotate the device. If your autoresizing masks were set up properly, the views should behave properly when rotating. Congratulations! You have successfully used `HLSStackController`!
 
 ### Custom transition animations
 
@@ -290,11 +290,8 @@ When children are involved, all must support the new orientation so that autorot
 
 ![Design children](images/container-children-autorotation.png)
 
-### Using CoconutKit containers with storyboards
-
+# Storyboards
 
 # View controller hierarchy design
-
-Combinations, e.g. navigation controller == placeholder + stack
 
 # The CoconutKit containment API

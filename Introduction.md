@@ -48,12 +48,12 @@ You should never make the same mistakes as I made. Even if you do not need all o
 There are usually a few issues when working with Core Data, though:
 
 * There is a lot of boilerplate code to write, and the Xcode Core Data template is rather poor
-* The code becomes cluttered with managed object contexts, and issues can arise in multi-threaded applications if you pass use the wrong context by mistake
+* The code becomes cluttered with managed object contexts, and issues can arise in multi-threaded applications if you use the wrong context by mistake
 * Validation is poorly implemented and leads to a lot of boilerplate code (e.g. for proper error-chaining), especially if you want to perform validation both interactively (when a model field is edited using a text field) or when an object is saved to the persistence store
 
 To solve all those issues, CoconutKit provides with:
 
-* `HLSModelManager`, a class which you manages context and persistence store creation for you. No more Xcode templates to use, everything has been done once for all. To eliminate issues with explicit managed contexts thrown all over the place, you now never interact with managed contexts directly. Instead, stacks of `HLSModelManager` objects are managed on a thread basis. Context-free methods then allow you to perform usual CRUD operations with the managed object context associated with the top model manager only.
+* `HLSModelManager`, a class which manages context and persistence store creation for you. No more Xcode templates to use, everything has been done once for all. To eliminate issues with explicit managed contexts thrown all over the place, you now never interact with managed contexts directly. Instead, stacks of `HLSModelManager` objects are managed on a thread basis. Context-free methods then allow you to perform usual CRUD operations with the managed object context associated with the top model manager only.
 * A validation runtime layer, which makes it possible to write validation methods once for all in a single place, and to call them both interactively and when saving objects to the store. Error-chaining has been implemented correctly, and text field bindings have been implemented so that form creation is made as easy as possible (it is just a matter of saying which model object field is edited by a text field, CoconutKit takes care of the rest)
 
 Refer to the [Core Data extensions](Core-Data-extensions) wiki page for more information.
@@ -97,4 +97,4 @@ Refer to the [localization](Localization) wiki page for more information.
 
 # Adding CoconutKit to a project
 
-To get started with CoconutKit, please read the [getting started guide](Getting-started).
+To get started with CoconutKit, please read the [Getting started guide](Getting-started).
