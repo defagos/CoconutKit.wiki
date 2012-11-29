@@ -43,7 +43,7 @@ The transition between pages is achieved using one of the built-in CoconutKit 3D
     * a simple `UIView`, filling most of the view controller's view, and which you must bind to the view controller's `placeholderViews` outlet collection. Views in `placeholderViews` are where child view controller's views will be displayed. In this example, we only need one placeholder view since we want to display one child view controller at a time. I here set the background color of the view to blue so that it can be seen in Interface Builder, but you should set it to a more appropriate color in `-[MyTabBarController viewDidLoad]` (otherwise, this is the background color which will be seen during transition animations):
     
     
-        ```
+        ```Objective-C
         - (void)viewDidLoad
         {
             [super viewDidLoad];
@@ -58,7 +58,7 @@ The transition between pages is achieved using one of the built-in CoconutKit 3D
     
 4. We need to implement a method which will be responsible of setting the view controller to be displayed in the placeholder view. This is achieved by calling one of the `HLSPlaceholderViewController` `-setInsetViewController` methods, using a flip transition animation class:
 
-    ```
+    ```Objective-C
     - (void)displayPage:(NSInteger)page animated:(BOOL)animated
     {
         Class transitionClass = animated ? [HLSTransitionFlipHorizontally class] : [HLSTransitionNone class];
@@ -83,7 +83,7 @@ The transition between pages is achieved using one of the built-in CoconutKit 3D
     
     We call this method in the `-viewDidLoad` method to initially install the first view controller (without animation), as well as in a `-changePage:` action method we bind to the segmented control:
 
-    ```
+    ```Objective-C
     - (void)viewDidLoad
     {
         [super viewDidLoad];
@@ -105,7 +105,7 @@ The transition between pages is achieved using one of the built-in CoconutKit 3D
 ![Design children](images/design-child-view-controllers-example1.png)
 6. Finally, display a `MyTabBarController` instance as root view controller of your application:
 
-    ```
+    ```Objective-C
     - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
     {
         self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
@@ -133,7 +133,7 @@ In this second example, we show how `HLSPlaceholderViewController` can be used t
 Bind the two views to the `placeholderViews` outlet collection. Views in `placeholderViews` are where child view controller's views will be displayed. On iOS 4 and 5, the order of the placeholder views in the outlet collection is not the one in which they are bound. If you must run your application on those iOS versions, you must manually tag the views in increasing order. I here also set the background color of the views to blue and red so that they can be seen in Interface Builder, but you should set more appropriate colors in `-[MySplitViewController viewDidLoad]` (otherwise, these are the background colors which will be seen during transition animations):
     
     
-    ```
+    ```Objective-C
     - (void)viewDidLoad
     {
         [super viewDidLoad];
@@ -147,7 +147,7 @@ Bind the two views to the `placeholderViews` outlet collection. Views in `placeh
     Note that the `super` implementation has been called first. This is required for all view lifecycle and rotation methods when subclassing `HLSPlaceholderViewController` and results in undefined behaviour if not done properly. Refer to the `HLSPlaceholderViewController` header documentation for more information.
 4. Set the view controllers to be displayed. This can be made at any time before the container is actually displayed. A good choice is `-[MySplitViewController init]`:
 
-    ```
+    ```Objective-C
     - (id)init
     {
         if ((self = [super init])) {
@@ -164,7 +164,7 @@ Bind the two views to the `placeholderViews` outlet collection. Views in `placeh
 ![Design children](images/design-child-view-controllers-example2.png)
 6. Finally, display a `MySplitViewController` instance as root view controller of your application:
 
-    ```
+    ```Objective-C
     - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
     {
         self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
