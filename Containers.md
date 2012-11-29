@@ -31,15 +31,18 @@ CoconutKit `HLSPlaceholderViewController` is a generic container class for view 
 #### Example 1: A UITabBarController-like container (example using ARC)
 
 In this first example, we show how `HLSPlaceholderViewController` can be used to implement a `UITabBarController`-like container. The final result will look as follows:
-![Final result](images/final-result-example1.png)
-The transition between pages is achieved using one of the built-in CoconutKit 3D-flip transitions:
-![Final result](images/transition-animation-example1.png)
 
-1. Create an `HLSPlaceholderViewController` subclass called `MyTabBarController`. We will manage the view layout using Interface Builder, you should therefore add a `xib` file bearing the class name at the same time (simply check the *With XIB for user interface* checkbox when creating the class files)  
-![Create MyTabBarController](images/add-mytabbarcontroller-example1.png)
-2. Similarly, create two view controller classes called `FirstViewController` and `SecondViewController`, which will be the two view controllers our custom tab bar controller will display
-3. We must set where the container will draw its child view controllers. We also need a way to change the view controller which is displayed. Open the `xib` file and add two subviews to `MyTabBarController`'s view:
-![Bind placeholder view](images/bind-placeholder-view-example1.png)
+![Final result](images/final-result-placeholder-example1.png)
+The transition between pages is achieved using one of the built-in CoconutKit 3D-flip transitions:
+
+![Final result](images/transition-animation-placeholder-example1.png)
+
+1. Create a new Xcode project, and add CoconutKit to it, as described in the [Getting started](Getting-started) guide
+2. Create an `HLSPlaceholderViewController` subclass called `MyTabBarController`. We will manage the view layout using Interface Builder, you should therefore add a `xib` file bearing the class name at the same time (simply check the *With XIB for user interface* checkbox when creating the class files)  
+![Create MyTabBarController](images/add-mytabbarcontroller-placeholder-example1.png)
+3. Similarly, create two view controller classes called `FirstViewController` and `SecondViewController`, which will be the two view controllers our custom tab bar controller will display. I recommend subclassing `HLSViewController` (refer to the [View controllers](View-controllers) wiki page for more information), though this is by no means required.
+4. We must set where the container will draw its child view controllers. We also need a way to change the view controller which is displayed. Open the `xib` file and add two subviews to `MyTabBarController`'s view:
+![Bind placeholder view](images/bind-placeholder-view-placeholder-example1.png)
     * a simple `UIView`, filling most of the view controller's view, and which you must bind to the view controller's `placeholderViews` outlet collection. Views in `placeholderViews` are where child view controller's views will be displayed. In this example, we only need one placeholder view since we want to display one child view controller at a time. I here set the background color of the view to blue so that it can be seen in Interface Builder, but you should set it to a more appropriate color in `-[MyTabBarController viewDidLoad]` (otherwise, this is the background color which will be seen during transition animations):
     
     
@@ -56,7 +59,7 @@ The transition between pages is achieved using one of the built-in CoconutKit 3D
         Note that the `super` implementation has been called first. This is required for all view lifecycle and rotation methods when subclassing `HLSPlaceholderViewController` and results in undefined behaviour if not done properly. Refer to the `HLSPlaceholderViewController` header documentation for more information.
     * A segmented control to change which view controller is displayed by the container
     
-4. We need to implement a method which will be responsible of setting the view controller to be displayed in the placeholder view. This is achieved by calling one of the `HLSPlaceholderViewController` `-setInsetViewController` methods, using a flip transition animation class:
+5. We need to implement a method which will be responsible of setting the view controller to be displayed in the placeholder view. This is achieved by calling one of the `HLSPlaceholderViewController` `-setInsetViewController` methods, using a flip transition animation class:
 
     ```objective-c
     - (void)displayPage:(NSInteger)page animated:(BOOL)animated
@@ -101,9 +104,9 @@ The transition between pages is achieved using one of the built-in CoconutKit 3D
     }
     ```
 
-5. Edit both `FirstViewController` and `SecondViewController` `xib`s so that their view sizes match the one of `MyTabBarController` placeholder view. Even if `HLSPlaceholderViewController` resizes the frame of its child view controllers to match the placeholder view bounds, it is better to design at the proper scale. Also add two different labels `1` and `2` in the middle of those views, with proper autoresizing mask (flexible height and width)
-![Design children](images/design-child-view-controllers-example1.png)
-6. Finally, display a `MyTabBarController` instance as root view controller of your application:
+6. Edit both `FirstViewController` and `SecondViewController` `xib`s so that their view sizes match the one of `MyTabBarController` placeholder view. Even if `HLSPlaceholderViewController` resizes the frame of its child view controllers to match the placeholder view bounds, it is better to design at the proper scale. Also add two different labels `1` and `2` in the middle of those views, with proper autoresizing mask (flexible height and width)
+![Design children](images/design-child-view-controllers-placeholder-example1.png)
+7. Finally, display a `MyTabBarController` instance as root view controller of your application:
 
     ```objective-c
     - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -118,18 +121,20 @@ The transition between pages is achieved using one of the built-in CoconutKit 3D
     }
     ```
     
-7. Build and run the application. Try to rotate the view and to switch between pages. If your autoresizing masks were set up properly, the labels should behave properly when rotating. Congratulations! You have implemented your own `UITabBarController`-like container!
+8. Build and run the application. Try to rotate the view and to switch between pages. If your autoresizing masks were set up properly, the labels should behave properly when rotating. Congratulations! You have implemented your own `UITabBarController`-like container!
 
 #### Example 2: A UISplitViewController-like container (example using ARC)
 
 In this second example, we show how `HLSPlaceholderViewController` can be used to implement a `UISplitViewController`-like container. The final result will look as follows:
-![Final result](images/final-result-example2.png)
 
-1. Create an `HLSPlaceholderViewController` subclass called `MySplitViewController`. We will manage the view layout using Interface Builder, you should therefore add a `xib` file bearing the class name at the same time (simply check the *With XIB for user interface* checkbox when creating the class files)  
-![Create MySplitViewController](images/add-mysplitviewcontroller-example2.png)
-2. Similarly, create two view controller classes called `LeftViewController` and `RightViewController`, which will be the two view controllers our custom split view controller will display
-3. We must set where the container will draw its child view controllers. Open the `xib` file and add two subviews to `MyTabBarController`'s view, one filling most of the view controller's view on the left, the other one on the right.  
-![Bind placeholder view](images/bind-placeholder-views-example2.png)  
+![Final result](images/final-result-placeholder-example2.png)
+
+1. Create a new Xcode project, and add CoconutKit to it, as described in the [Getting started](Getting-started) guide
+2. Create an `HLSPlaceholderViewController` subclass called `MySplitViewController`. We will manage the view layout using Interface Builder, you should therefore add a `xib` file bearing the class name at the same time (simply check the *With XIB for user interface* checkbox when creating the class files)  
+![Create MySplitViewController](images/add-mysplitviewcontroller-placeholder-example2.png)
+3. Similarly, create two view controller classes called `LeftViewController` and `RightViewController`, which will be the two view controllers our custom split view controller will display. I recommend subclassing `HLSViewController` (refer to the [View controllers](View-controllers) wiki page for more information), though this is by no means required.
+4. We must set where the container will draw its child view controllers. Open the `xib` file and add two subviews to `MyTabBarController`'s view, one filling most of the view controller's view on the left, the other one on the right.  
+![Bind placeholder view](images/bind-placeholder-views-placeholder-example2.png)  
 Bind the two views to the `placeholderViews` outlet collection. Views in `placeholderViews` are where child view controller's views will be displayed. On iOS 4 and 5, the order of the placeholder views in the outlet collection is not the one in which they are bound. If you must run your application on those iOS versions, you must manually tag the views in increasing order. I here also set the background color of the views to blue and red so that they can be seen in Interface Builder, but you should set more appropriate colors in `-[MySplitViewController viewDidLoad]` (otherwise, these are the background colors which will be seen during transition animations):
     
     
@@ -145,7 +150,7 @@ Bind the two views to the `placeholderViews` outlet collection. Views in `placeh
     ```
     
     Note that the `super` implementation has been called first. This is required for all view lifecycle and rotation methods when subclassing `HLSPlaceholderViewController` and results in undefined behaviour if not done properly. Refer to the `HLSPlaceholderViewController` header documentation for more information.
-4. Set the view controllers to be displayed. This can be made at any time before the container is actually displayed. A good choice is `-[MySplitViewController init]`:
+5. Set the view controllers to be displayed. This can be made at any time before the container is actually displayed. A good choice is `-[MySplitViewController init]`:
 
     ```objective-c
     - (id)init
@@ -160,9 +165,9 @@ Bind the two views to the `placeholderViews` outlet collection. Views in `placeh
         return self;
     }
     ```
-5. Edit both `LeftViewController` and `RightViewController` `xib`s so that their view sizes match the ones of `MySplitViewController` placeholder views. Even if `HLSPlaceholderViewController` resizes the frame of its child view controllers to match the placeholder view bounds, it is better to design at the proper scale. Also add two different labels `L` and `R` in the middle of those views, with proper autoresizing mask (flexible height and width)
-![Design children](images/design-child-view-controllers-example2.png)
-6. Finally, display a `MySplitViewController` instance as root view controller of your application:
+6. Edit both `LeftViewController` and `RightViewController` `xib`s so that their view sizes match the ones of `MySplitViewController` placeholder views. Even if `HLSPlaceholderViewController` resizes the frame of its child view controllers to match the placeholder view bounds, it is better to design at the proper scale. Also add two different labels `L` and `R` in the middle of those views, with proper autoresizing mask (flexible height and width)
+![Design children](images/design-child-view-controllers-placeholder-example2.png)
+7. Finally, display a `MySplitViewController` instance as root view controller of your application:
 
     ```objective-c
     - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -177,11 +182,74 @@ Bind the two views to the `placeholderViews` outlet collection. Views in `placeh
     }
     ```
     
-7. Build and run the application. Try to rotate the view and to switch between pages. If your autoresizing masks were set up properly, the labels should behave properly when rotating. Congratulations! You have implemented your own `UISplitViewController`-like container!
+8. Build and run the application. Try to rotate the view and to switch between pages. If your autoresizing masks were set up properly, the labels should behave properly when rotating. Congratulations! You have implemented your own `UISplitViewController`-like container!
 
 ### View controller stacking: HLSStackController
 
+When you want to navigate between screens of content, you usually use a `UINavigationController` container. `HLSStackController` can be seen as a generic navigation controller, which allows you to push and pop view controllers with any kind of transition animation. CoconutKit stack container provides advanced view hierarchy management: You can namely insert or remove a view controller anywhere in the stack, and instantly pop to a specific view controller. As for `UINavigationController`, `HLSStackController` is not meant to be subclassed, but rather instantiated as is.
 
+#### Example: Presenting a view controller like a modal
+
+In this example, we use a stack controller to display a view controller like a modal. UIKit modal presentation namely suffers from several limitations, most notably:
+
+* On iPhone, you cannot see the view controller behind a modal through transparency since its view gets removed
+* On iPad, you cannot freely choose the size of a modal view
+* The set of transition animations is very limited, and some animations are not always available (e.g. you cannot use flip animations for modal presentation in a `UIPopoverController`)
+
+Instead, we can use `HLSStackController` as a convenient way to display a view controller on top of another one. The final result we want to obtain in this example looks as follows:
+
+![Design children](images/final-result-stack-example1.png)
+
+1. Create a new Xcode project, and add CoconutKit to it, as described in the [Getting started](Getting-started) guide
+2. Create two view controllers, one called `MainViewController`, the other one called `ModalViewController`. I recommend subclassing `HLSViewController` (refer to the [View controllers](View-controllers) wiki page for more information), though this is by no means required. We will manage the view layouts using Interface Builder, you should therefore add `xib` files for each class at the same time (simply check the *With XIB for user interface* checkbox when creating the class files)
+![Design children](images/add-viewcontrollers-stack-example1.png)
+3. Edit your application delegate code so that the root view controller of your application is a stack controller. The stack root view controller will be an instance of our `MainViewController` class:
+
+    ```objective-c
+    - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+    {
+        self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
+        self.window.backgroundColor = [UIColor blackColor];
+        [self.window makeKeyAndVisible];
+        
+        MainViewController *mainViewController = [[MainViewController alloc] init];
+        HLSStackController *stackController = [[HLSStackController alloc] initWithRootViewController:mainViewController];
+        self.window.rootViewController = stackController;
+        
+        return YES;
+    }
+    ```
+    
+    Note that I have set the window background to black. The transition animation namely lets us see the window, and in general I prefer it black in such cases.
+
+4. Add a button to the `MainViewController` view to display the modal, with flexible height and width:
+![Design children](images/design-mainviewcontroller-stack-example1.png)  
+Bind the button to the following action implemented in `MainViewController.m`:
+
+    ```objective-c
+    - (IBAction)showModal:(id)sender
+    {
+        ModalViewController *modalViewController = [[ModalViewController alloc] init];
+        [self.stackController pushViewController:modalViewController
+                             withTransitionClass:[HLSTransitionFadeInPushToBack class]
+                                        animated:YES];
+    }
+    ```
+    
+    Note that the container view controller is easily accessed by using the `stackController` property. The modal view controller is displayed with one of the built-in CoconutKit transitions.
+    
+5. Edit `ModalViewController` view, setting its view color to 70% black (this way we will be able to see the covered view controller's view underneath). Put a small white view in the middle, with flexible width and height, and add a close button on it:
+![Design children](images/design-modalviewcontroller-stack-example1.png)  
+Bind the close button to the following action implemented in `ModalViewController.m`:
+
+    ```objective-c
+    - (IBAction)close:(id)sender
+    {
+        [self.stackController popViewControllerAnimated:YES];
+    }
+    ```
+    
+6. Build and run the application. Try to display and hide the modal and to rotate the device. If your autoresizing masks were set up properly, the buttons should behave properly when rotating. Congratulations! You have successfully used `HLSStackController`!
 
 ### Custom transition animations
 
@@ -191,5 +259,7 @@ Bind the two views to the `placeholderViews` outlet collection. Views in `placeh
 
 
 # View controller hierarchy design
+
+Combinations, e.g. navigation controller == placeholder + stack
 
 # The CoconutKit containment API
