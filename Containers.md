@@ -292,6 +292,18 @@ When children are involved, all must support the new orientation so that autorot
 
 # Storyboards
 
+CoconutKit containers can be used with storyboards, a feature available since iOS 5. Each CoconutKit container has an associated set of segue classes:
+
+* `HLSPlaceholderViewController` provides `HLSPlaceholderInsetSegue` to set the view controller to be displayed at some index. The source view controller of an `HLSPlaceholderInsetSegue` can either be a child view controller, or the container itself
+* `HLSStackController` provides `HLSStackPushSegue` to push a view controller. There is currently no `HLSStackPopSegue`, though one should be implemented soon thanks to the new segue methods available since iOS 6. Popping view controllers must therefore still be achieved programmatically
+
+As usual, segue customisation (transition animation, duration, etc.) is achieved by having the source view controller implement the `-prepareForSegue:sender:` method.
+
+CoconutKit containers sadly cannot benefit from the same tight integration with Interface Builder as built-in UIKit containers. For example, when you drop a `UINavigationController` onto a storyboard, there is automatically an associated root view controller. For custom containers, we only can drop standard view controllers and bind them using segues, no such mechanism is therefore available. Instead, CoconutKit containers introduce a set of reserved segue identifiers:
+
+* `HLSPlaceholderInsetSegue`: To preload a view controller at some index `N`, bind the placeholder view controller with it using a segue bearing the reserved identifier `hls_preload_at_index_N`. Due to implementation constraints, `N` must be an index between 0 and 19, which should be sufficient in practice
+* `HLSStackController`: To set the root view controller of a stack controller, bind it with a segue bearing the reserved identifier `hls_root`
+
 # View controller hierarchy design
 
 # The CoconutKit containment API
