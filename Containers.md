@@ -37,7 +37,7 @@ The transition between pages is achieved using one of the built-in CoconutKit 3D
 
 ![Final result](images/transition-animation-placeholder-example1.png)
 
-1. Create a new Xcode project, and add CoconutKit to it, as described in the [Getting started](Getting-started) guide
+1. Create a new Xcode project with ARC enabled, and add CoconutKit to it, as described in the [Getting started](Getting-started) guide
 2. Create an `HLSPlaceholderViewController` subclass called `MyTabBarController`. We will manage the view layout using Interface Builder, you should therefore add a `xib` file bearing the class name at the same time (simply check the *With XIB for user interface* checkbox when creating the class files)  
 ![Create MyTabBarController](images/add-mytabbarcontroller-placeholder-example1.png)
 3. Similarly, create two view controller classes called `FirstViewController` and `SecondViewController`, which will be the two view controllers our custom tab bar controller will display. I recommend subclassing `HLSViewController` (refer to the [View controllers](View-controllers) wiki page for more information), though this is by no means required.
@@ -129,7 +129,7 @@ In this second example, we show how `HLSPlaceholderViewController` can be used t
 
 ![Final result](images/final-result-placeholder-example2.png)
 
-1. Create a new Xcode project, and add CoconutKit to it, as described in the [Getting started](Getting-started) guide
+1. Create a new Xcode project with ARC enabled, and add CoconutKit to it, as described in the [Getting started](Getting-started) guide
 2. Create an `HLSPlaceholderViewController` subclass called `MySplitViewController`. We will manage the view layout using Interface Builder, you should therefore add a `xib` file bearing the class name at the same time (simply check the *With XIB for user interface* checkbox when creating the class files)  
 ![Create MySplitViewController](images/add-mysplitviewcontroller-placeholder-example2.png)
 3. Similarly, create two view controller classes called `LeftViewController` and `RightViewController`, which will be the two view controllers our custom split view controller will display. I recommend subclassing `HLSViewController` (refer to the [View controllers](View-controllers) wiki page for more information), though this is by no means required.
@@ -200,7 +200,7 @@ Instead, we can use `HLSStackController` as a convenient way to display a view c
 
 ![Design children](images/final-result-stack-example1.png)
 
-1. Create a new Xcode project, and add CoconutKit to it, as described in the [Getting started](Getting-started) guide
+1. Create a new Xcode project with ARC enabled, and add CoconutKit to it, as described in the [Getting started](Getting-started) guide
 2. Create two view controllers, one called `MainViewController`, the other one called `ModalViewController`. I recommend subclassing `HLSViewController` (refer to the [View controllers](View-controllers) wiki page for more information), though this is by no means required. We will manage the view layouts using Interface Builder, you should therefore add `xib` files for each class at the same time (simply check the *With XIB for user interface* checkbox when creating the class files)
 ![Design children](images/add-viewcontrollers-stack-example1.png)
 3. Edit your application delegate code so that the root view controller of your application is a stack controller. The stack root view controller will be an instance of our `MainViewController` class:
@@ -292,17 +292,68 @@ When children are involved, all must support the new orientation so that autorot
 
 # Storyboards
 
-CoconutKit containers can be used with storyboards, a feature available since iOS 5. Each CoconutKit container has an associated set of segue classes:
+CoconutKit containers can be used with storyboards, a feature available since iOS 5. Storyboards are a way to design your interface entirely using Interface Builder, even transitions between view controllers. They can be used to quickly create part of the view controller hierarchy, or even its entirety.
+
+Each CoconutKit container has an associated set of segue classes:
 
 * `HLSPlaceholderViewController` provides `HLSPlaceholderInsetSegue` to set the view controller to be displayed at some index. The source view controller of an `HLSPlaceholderInsetSegue` can either be a child view controller, or the container itself
-* `HLSStackController` provides `HLSStackPushSegue` to push a view controller. There is currently no `HLSStackPopSegue`, though one should be implemented soon thanks to the new segue methods available since iOS 6. Popping view controllers must therefore still be achieved programmatically
+* `HLSStackController` provides `HLSStackPushSegue` to push a view controller. There is currently no `HLSStackPopSegue`, though one should be implemented soon thanks to the new segue methods available since iOS 6. Popping view controllers must therefore currently be performed programmatically.
 
-As usual, segue customisation (transition animation, duration, etc.) is achieved by having the source view controller implement the `-prepareForSegue:sender:` method.
+As usual, segue customisation is achieved by having the source view controller implement the `-prepareForSegue:sender:` method. This is how you set the transition animations and durations for CoconutKit container segues.
 
 CoconutKit containers sadly cannot benefit from the same tight integration with Interface Builder as built-in UIKit containers. For example, when you drop a `UINavigationController` onto a storyboard, there is automatically an associated root view controller. For custom containers, we only can drop standard view controllers and bind them using segues, no such mechanism is therefore available. Instead, CoconutKit containers introduce a set of reserved segue identifiers:
 
 * `HLSPlaceholderInsetSegue`: To preload a view controller at some index `N`, bind the placeholder view controller with it using a segue bearing the reserved identifier `hls_preload_at_index_N`. Due to implementation constraints, `N` must be an index between 0 and 19, which should be sufficient in practice
-* `HLSStackController`: To set the root view controller of a stack controller, bind it with a segue bearing the reserved identifier `hls_root`
+* `HLSStackPushSegue`: To set the root view controller of a stack controller, bind it with a segue bearing the reserved identifier `hls_root`
+
+By combining placeholder view controllers as well as stack controllers (and also UIKit containers if you want), you can build your view controller hierarchy entirely using storyboards. For example, the CoconutKit demo contains an example where a placeholder view controller is displayed within a stack controller:
+
+![CoconutKit demo storyboard design](images/design-storyboard-intro.png)
+
+When run, the stack controller displays a placeholder view controller, whose left child is already loaded:
+
+![CoconutKit demo storyboard design](images/final-result-storyboard-intro.png)
+
+By clicking on the `1` and `2` buttons on the left, other view controllers can be displayed on the right. Two buttons at the bottom can be used to push another view controller on top of the placeholder view controller, either using a push animation or a cover animation.
+
+### Remarks
+
+* Storyboards let you add a special kind of view called *Container View*, which directly embeds a view controller:
+![CoconutKit demo storyboard design](images/storyboard-built-in-containerview.png)  
+This is similar to what `HLSPlacheolderViewController` does, but you still have to manage the parent - child view controller relationship yourself, and there is no way to replace the currently displayed view controller.
+
+* Since Xcode 4.5, custom segues also appear in Interface Builder:
+![CoconutKit demo storyboard design](images/storyboard-custom-segues.png)
+
+### Examples:
+
+In the following, we implement the UITabBarController-like and the modal examples above, this time using storyboards.
+
+#### Example 1: A UITabBarController-like container (example using ARC)
+
+1. Create a new Xcode project with ARC and storyboards (use the *Single View Application* template), and add CoconutKit to it, as described in the [Getting started](Getting-started) guide
+2. Remove the `ViewController` class automatically added by the template, as well as the associated object in the storyboard
+3. Create an `HLSPlaceholderViewController` subclass called `MyTabBarController`. Drop an associated view controller onto the storyboard, and set its class to `MyTabBarController`  
+![Design children](images/add-mytabbarcontroller-storyboards-example1.png)
+4. We must set where the container will draw its child view controllers. We also need a way to change the view controller which is displayed. Double-click on the `MyTabBarController` instance you dropped onto the storyboard to edit it, and add the following views:
+![Bind placeholder view](images/bind-placeholder-view-placeholder-example1.png)
+    * a simple `UIView`, filling most of the view controller's view, and which you must bind to the view controller's `placeholderViews` outlet collection. Views in `placeholderViews` are where child view controller's views will be displayed. In this example, we only need one placeholder view since we want to display one child view controller at a time. I here set the background color of the view to blue so that it can be seen in Interface Builder, but you should set it to a more appropriate color in `-[MyTabBarController viewDidLoad]` (otherwise, this is the background color which will be seen during transition animations):
+    
+    
+        ```objective-c
+        - (void)viewDidLoad
+        {
+            [super viewDidLoad];
+            
+            UIView *placeholderView = [self placeholderViewAtIndex:0];
+            placeholderView.backgroundColor = self.view.backgroundColor;
+        }
+        ```
+        
+        Note that the `super` implementation has been called first. This is required for all view lifecycle and rotation methods when subclassing `HLSPlaceholderViewController` and results in undefined behaviour if not done properly. Refer to the `HLSPlaceholderViewController` header documentation for more information.
+    * A segmented control to change which view controller is displayed by the container
+
+#### Example 2: Presenting a view controller like a modal (example using ARC)
 
 # View controller hierarchy design
 
