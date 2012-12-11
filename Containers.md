@@ -320,14 +320,14 @@ By clicking on the `1` and `2` buttons on the left, other view controllers can b
 
 * Storyboards let you add a special kind of view called *Container View*, which directly embeds a view controller:
 ![CoconutKit demo storyboard design](images/storyboard-built-in-containerview.png)  
-This is similar to what `HLSPlacheolderViewController` does, but you still have to manage the parent - child view controller relationship yourself, and there is no way to replace the currently displayed view controller.
+This is similar to what `HLSPlaceholderViewController` does, but you still have to manage the parent - child view controller relationship yourself, and there is no way to replace the currently displayed view controller.
 
 * Since Xcode 4.5, custom segues also appear in Interface Builder:
 ![CoconutKit demo storyboard design](images/storyboard-custom-segues.png)
 
 ### Examples:
 
-In the following, we implement the UITabBarController-like and the modal examples above, this time using storyboards.
+In the following, we implement the `UITabBarController`-like and the modal examples above, this time using storyboards.
 
 #### Example 1: A UITabBarController-like container (example using ARC)
 
@@ -336,9 +336,8 @@ In the following, we implement the UITabBarController-like and the modal example
 3. Create an `HLSPlaceholderViewController` subclass called `MyTabBarController`. Drop an associated view controller onto the storyboard, and set its class to `MyTabBarController`  
 ![Design children](images/add-mytabbarcontroller-storyboards-example1.png)
 4. We must set where the container will draw its child view controllers. We also need a way to change the view controller which is displayed. Double-click on the `MyTabBarController` instance you dropped onto the storyboard to edit it, and add the following views:
-![Bind placeholder view](images/bind-placeholder-view-placeholder-example1.png)
+![Bind placeholder view](images/bind-placeholder-view-storyboards-example1.png)
     * a simple `UIView`, filling most of the view controller's view, and which you must bind to the view controller's `placeholderViews` outlet collection. Views in `placeholderViews` are where child view controller's views will be displayed. In this example, we only need one placeholder view since we want to display one child view controller at a time. I here set the background color of the view to blue so that it can be seen in Interface Builder, but you should set it to a more appropriate color in `-[MyTabBarController viewDidLoad]` (otherwise, this is the background color which will be seen during transition animations):
-    
     
         ```objective-c
         - (void)viewDidLoad
@@ -351,7 +350,28 @@ In the following, we implement the UITabBarController-like and the modal example
         ```
         
         Note that the `super` implementation has been called first. This is required for all view lifecycle and rotation methods when subclassing `HLSPlaceholderViewController` and results in undefined behaviour if not done properly. Refer to the `HLSPlaceholderViewController` header documentation for more information.
-    * A segmented control to change which view controller is displayed by the container
+    * Two buttons `First` and `Second` to change which view controller is displayed by the container. Unlike the corresponding example which does not use storyboards, we need separate buttons since segues can only be bound to at most one control
+5. Drop two additional view controllers onto the storyboard, set their size to the placeholder view size (you need to set the view controller's view size to *Freeform* first) and put two labels `1` and `2` in their view center. 
+![Bind segues](images/design-child-view-controllers-storyboards-example1.png)  
+Bind each of the buttons with one view controller, and set their class to `HLSPlaceholderInsetSegue` (if you are using Xcode 4.5 and above, you can choose this class when drawing the segue)
+![Bind segues](images/bind-segues-storyboards-example1.png)
+6. Now build and run the application. You can click on the two buttons to display the first and second view controllers, but there is no view controller loaded initially, and no transition animation. To set the transition animation, set the two segue identifiers to `first` and `second`. Then implement the `-prepareForSegue:sender:` method in the `MyTabBarController` segue source view controller so that the transition class is a horizontal flip for both, as follows:
+
+    ```objective-c
+    - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
+    {
+        if ([segue.identifier isEqualToString:@"first"] || [segue.identifier isEqualToString:@"second"]) {
+            HLSPlaceholderInsetSegue *placeholderInsetSegue = (HLSPlaceholderInsetSegue *)segue;
+            placeholderInsetSegue.transitionClass = [HLSTransitionFlipHorizontally class];
+        }
+    }
+    ```
+    
+    To load the first view controller initially, drag an `HLSPlaceholderInsetSegue` from `MyTabBarController` to the first view controller, and set its identifier to the reserved identifier `hls_preload_at_index_0`
+![Bind segues](images/preload-at-index-storyboards-example1.png)
+7. Build and run the application. Try to rotate the view and to switch between pages. If your autoresizing masks were set up properly, the labels should behave properly when rotating. Congratulations! You have implemented your own `UITabBarController`-like container using storyboards! Compared with the example which does not use storyboards, you woud need to write some more code so that you cannot click on a button when the corresponding view controller is displayed. Try to fix this yourself!
+
+
 
 #### Example 2: Presenting a view controller like a modal (example using ARC)
 
