@@ -238,7 +238,7 @@ Bind the button to the following action implemented in `MainViewController.m`:
     
     Note that the container view controller is easily accessed by using the `stackController` property. The modal view controller is displayed with one of the built-in CoconutKit transitions.
     
-5. Edit `ModalViewController` view, setting its view color to 70% black (this way we will be able to see the covered view controller's view underneath). Put a small white view in the middle, with flexible width and height, and add a close button on it:
+5. Edit `ModalViewController` view, setting its background color to 70% black (this way we will be able to see the covered view controller's view underneath). Put a small white view in the middle, with flexible width and height, and add a close button on it:
 ![Design children](images/design-modalviewcontroller-stack-example1.png)  
 Bind the close button to the following action implemented in `ModalViewController.m`:
 
@@ -333,7 +333,7 @@ In the following, we implement the `UITabBarController`-like and the modal examp
 
 1. Create a new Xcode project with ARC and storyboards (use the *Single View Application* template), and add CoconutKit to it, as described in the [Getting started](Getting-started) guide
 2. Remove the `ViewController` class automatically added by the template, as well as the associated object in the storyboard
-3. Create an `HLSPlaceholderViewController` subclass called `MyTabBarController`. Drop an associated view controller onto the storyboard, and set its class to `MyTabBarController`  
+3. Create an `HLSPlaceholderViewController` subclass called `MyTabBarController`. Drop an associated view controller onto the storyboard (this defines an initial view controller for the storyboard), and set its class to `MyTabBarController`  
 ![Design children](images/add-mytabbarcontroller-storyboards-example1.png)
 4. We must set where the container will draw its child view controllers. We also need a way to change the view controller which is displayed. Double-click on the `MyTabBarController` instance you dropped onto the storyboard to edit it, and add the following views:
 ![Bind placeholder view](images/bind-placeholder-view-storyboards-example1.png)
@@ -371,9 +371,40 @@ Bind each of the buttons with one view controller, and set their class to `HLSPl
 ![Bind segues](images/preload-at-index-storyboards-example1.png)
 7. Build and run the application. Try to rotate the view and to switch between pages. If your autoresizing masks were set up properly, the labels should behave properly when rotating. Congratulations! You have implemented your own `UITabBarController`-like container using storyboards! Compared with the example which does not use storyboards, you woud need to write some more code so that you cannot click on a button when the corresponding view controller is displayed. Try to fix this yourself!
 
-
-
 #### Example 2: Presenting a view controller like a modal (example using ARC)
+
+1. Create a new Xcode project with ARC and storyboards (use the *Single View Application* template), and add CoconutKit to it, as described in the [Getting started](Getting-started) guide
+2. Remove the `ViewController` class automatically added by the template, as well as the associated object in the storyboard
+3. Drop a view controller onto the storyboard (this defines an initial view controller for the storyboard) and set its class to `HLSStackController`. To set the stack root view controller, drop another view controller onto the storyboard, and draw a segue from the stack controller to the second view controller, setting the segue class to `HLSStackPushSegue` (if you are using Xcode 4.5 and above, you can choose this class when drawing the segue) and its identifier to `hls_root`:
+![Design children](images/add-stackcontroller-storyboards-example2.png)
+4. Add a button at the bottom of the second view controller, from which the modal view controller will be displayed, and set its autoresizing mask to flexible width and height (so that it behaves correctly under rotation):
+![Add button](images/design-mainviewcontroller-storyboards-example2.png)
+5. Drop a third view controller onto the storyboard, and draw a segue from the button to the third view controller. Edit the third view controller view, setting its background color to 70% black (this way we will be able to see the covered view controller's view underneath). Put a small white view in the middle, with flexible width and height, and add a close button on it: 
+![Design modal view controller](images/design-modalviewcontroller-storyboards-example2.png)
+6. Now build and run the application. Click on the button at the bottom of the root view controller. The modal view controller is displayed, but there is no transition. To fix this, assign the segue attached to the button the identifier `push_modal`, add a `MainViewController` class to your project. I recommend subclassing `HLSViewController`, though this is not required (refer to the [View controllers](View-controllers) wiki page for more information). Use this class as class property of the second view controller you dropped onto the storyboard:
+![Design modal view controller](images/add-transition-storyboards-example2.png)  
+Also add the following to its implementation file:
+
+    ```objective-c
+    - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
+    {
+        if ([segue.identifier isEqualToString:@"push_modal"]) {
+            HLSStackPushSegue *stackPushSegue = (HLSStackPushSegue *)segue;
+            stackPushSegue.transitionClass = [HLSTransitionFadeIn class];
+        }
+    }
+    ```
+    
+7. Since there is currently no segue pop support in CoconutKit (this should be fixed in a near future), we need to implement the close button in code. Add a `ModalViewController` class to your project (you should subclass `HLSViewController`, as said previously), and use it as class property of the third view controller your dropped onto the storyboard. Bind the close button to the following action: 
+
+    ```objective-c
+    - (IBAction)close:(id)sender
+    {
+        [self.stackController popViewControllerAnimated:YES];
+    }
+    ```
+
+8. Build and run the application. Try to display and hide the modal and to rotate the device. If your autoresizing masks were set up properly, the views should behave properly when rotating. Congratulations! You have successfully used `HLSStackController` in a storyboard!
 
 # View controller hierarchy design
 
