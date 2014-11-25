@@ -71,19 +71,19 @@ An employee is simply described by a name and a birthdate. Since an employee mus
 
 ## Basic navigation
 
-Open the generated storyboard file and remove its contents. Also remove the generated `ViewController` class from the project. 
+Open the generated storyboard file and remove its contents. Also remove the generated `ViewController` class from the project. In the following, we will create the following storyboard layout:
 
-Now drop a navigation controller onto the storyboard and set it as _Initial view controller_ using the Attributes inspector. Add an `EmployeesViewController` class, inheriting from `UITableViewController`, and set it as navigation root view controller class. Its table view will list employees.
+![Storyboard](images/bindings-hands-on-storyboard.jpg)
+
+Drop a navigation controller onto the storyboard and set it as _Initial view controller_ using the Attributes inspector. Add an `EmployeesViewController` class, inheriting from `UITableViewController`, and set it as navigation root view controller class. Its table view will list employees.
 
 In the storyboard, add an `Add` bar button item on the `EmployeesViewController`. This button will show a modal view allowing the creation of an employee.
-
-**Screenshot**
 
 ## Employee edition
 
 Drop a new view controller onto the storyboard, and bind it to the `Add` button using a modal segue with the `addEmployee` identifier. Add two buttons `Cancel` and `Save` to this view controller as well.
 
-Draw a second segue from `EmployeesViewController` to `EmployeeEditViewController`, with the `editEmployee` identifier. This segue will be called programatically when tapping on a cell to edit an existing employee, providing it the cell as sender.
+Draw a second segue from `EmployeesViewController` to `EmployeeEditViewController`, with the `editEmployee` identifier. This segue will be called programatically when tapping on a cell to edit an existing employee, with the cell as sender.
 
 Now add a new class `EmployeeEditViewController` with the following implementation:
 
@@ -231,26 +231,24 @@ The `-prepareForSegue:` method creates a fresh `Employee` instance when the `Add
     
 Try to build and run the application to check that screens work as expected. You can create empty employees, which are then displayed as dummy entries in the table view. You can also edit existing employees by tapping on them.
 
-**Screenshot**
-
 Now that the application skeleton is in place, we can start binding fields to edit and display employee data.
 
 ## Bindings for employee edition
 
 In the storyboard file, on `EmployeeEditViewController`'s view, drop a text field and a date picker (displaying only a day, month and year) to edit the employee name and birthdate. Thanks to CoconutKit bindings, connecting them to the underlying model values is a matter of settings a few parameters in Interface Builder. These parameters are available from the Xcode Attributes inspector, and begin with _Bind_:
 
-**Screenshot**
+![Properties](images/bindings-hands-on-properties.jpg)
 
 The most important attribute to set is _Bind Key Path_ which, as its name suggests, provides the key path a view must be bound to:
 
 * To bind the text field to the employee `name` property, select it and set _Bind Key Path_ to `employee.name`
 * To bind the date date picker to the employee `birthdate` property, select it and set _Bind Key Path_ to `employee.birthdate`
     
-**Screenshot**
+![Employee name](images/bindings-hands-on-employee-name.jpg)
 
 Each view is now associated with the corresponding property of the `employee` made available by `EmployeeEditViewController`. Bindings are resolved at runtime by climbing up the responder chain, starting from each bound view parent, looking for the first responder for which the key path makes sense. In the present case, lookup will find `EmployeeEditViewController` and its `employee` property as perfect match and will bind to it.
 
-This same lookup is performed for other objects involved in bindings, e.g. transformers or delegates (see below). Since a view controller defines a local functional context, those lookups stop at view controller boundaries, though.
+This same lookup is performed for other objects involved in bindings, e.g. transformers or delegates (see below). Since a view controller defines a local functional context, all lookups stop at view controller boundaries.
 
 ## Bindings for the employee list
 
@@ -258,7 +256,7 @@ In the storyboard file, select the first label of the the `EmployeeTableViewCell
 
 ## Debugging bindings
 
-Build and run your application. Tap on the _Add_ button, enter a person name and select a birthdate. Then tap on the _Save_ button. The employee should automatically appear in the employee list. Its birthdate does not appear, though. How can we find what went wrong?
+Build and run your application. Tap on the _Add_ button, enter a person name and select a birthdate. Then tap on the _Save_ button. The employee should automatically appear in the employee list, thanks to bindings. Its birthdate does not appear, though. How can we find what went wrong?
 
 CoconutKit provides an in-app debugging overlay displaying information about bound views. To display it, pause your application in LLDB, and call:
 
@@ -266,7 +264,7 @@ CoconutKit provides an in-app debugging overlay displaying information about bou
     
 before resuming. If you display the overlay while `EmployeesViewController` is visible, you should get the following result:
 
-**Screenshot**
+![Debugging overlay](images/bindings-hands-on-debugging-overlay.jpg)
 
 Bound views are highlighted with a color corresponding to their status:
 
@@ -275,6 +273,8 @@ Bound views are highlighted with a color corresponding to their status:
 * Views in yellow could not be completely checked, e.g. if type compatibility between model and view is yet unknown
 
 By tapping on a view, you get various information about the binding status and the involved objects. More importantly, you can discover the reason why a binding failed. 
+
+![Debugging information](images/bindings-hands-on-debugging-information.jpg)
 
 As expected, the name label is correctly bound while the birthdate label is not. Tap on the red birthdate label to discover that a transformer is missing. Labels namely cannot natively display dates, since there is no standard way to display them as a string. A transformer is therefore required.
 
@@ -295,9 +295,13 @@ Since birthdate display is related to employees and does not depend on the emplo
         return dateFormatter;
     }
     
-Now open the storyboard file, select the birthdate label, and use the Attributes inspector to assign `dateFormatter` as _Bind transformer_ of the birthdate label. Now run the project again: The date is now correctly displayed.
+Now open the storyboard file, select the birthdate label, and use the Attributes inspector to assign `dateFormatter` as _Bind transformer_ of the birthdate label.
 
-**Screenshot**
+![Transformer](images/bindings-hands-on-transformer.jpg)
+
+Now run the project again: The date is now correctly displayed.
+
+![Correct bindings](images/bindings-hands-on-correct-bindings.jpg)
 
 ## Validation
 
@@ -345,9 +349,11 @@ Now implement the validation-related failure delegate method:
 
 Build and run the application. When no name is entered for an employee, the text field background should turn red.
 
-**Screenshot**
+![Validation error](images/bindings-hands-on-validation-error.jpg)
 
 
 ## Wrapping up
 
-This short introduction covered all basics of CoconutKit bindings, from key path resolution, to transformers, validation and binding delegates. There is a lot more you can do with CoconutKit bindings, though. Most UIKit controls support bindings, which means you can display data and gather input in a snap. For more information, refer to the complete header documentation in `UIView+HLSViewBinding.h`
+This short introduction covered all basics of CoconutKit bindings, from key path resolution, to transformers, validation and binding delegates. There is a lot more you can do with CoconutKit bindings, though. Most UIKit controls support bindings, which means you can display data and gather input in a snap. You can also implement bindings for 3rd party classes, even for your own classes.
+
+For more information, be sure to read the complete header documentation in `UIView+HLSViewBinding.h`. In particular, the complete documentation discusses binding resolution in detail, which is especially important to understand.
