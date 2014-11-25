@@ -89,46 +89,46 @@ Draw a second segue from `EmployeesViewController` to `EmployeeEditViewControlle
 
 Now add a new class `EmployeeEditViewController` with the following implementation:
 
-    ```objective-c
-    // ------- Interface -------
-    
-    #import <UIKit/UIKit.h>
-    #import "Employee.h"
-    
-    @protocol EmployeeEditViewControllerDelegate;
-    
-    @interface EmployeeEditViewController : UIViewController
-    
-    @property (nonatomic, strong) Employee *employee;
-    @property (nonatomic, weak) id<EmployeeEditViewControllerDelegate> delegate;
-    
-    @end
-    
-    @protocol EmployeeEditViewControllerDelegate <NSObject>
-    
-    - (void)employeeEditViewController:(EmployeeEditViewController *)employeeEditViewController didSaveEmployee:(Employee *)employee;
-    
-    @end
-    
-    // ---- Implementation -----
-    
-    #import "EmployeeEditViewController.h"
-    
-    @implementation EmployeeEditViewController
-    
-    - (IBAction)cancel:(id)sender
-    {
-        [self dismissViewControllerAnimated:YES completion:nil];
-    }
-    
-    - (IBAction)save:(id)sender
-    {
-        [self.delegate employeeEditViewController:self didSaveEmployee:self.employee];
-        [self dismissViewControllerAnimated:YES completion:nil];
-    }
-    
-    @end
-    ```
+```objective-c
+// ------- Interface -------
+
+#import <UIKit/UIKit.h>
+#import "Employee.h"
+
+@protocol EmployeeEditViewControllerDelegate;
+
+@interface EmployeeEditViewController : UIViewController
+
+@property (nonatomic, strong) Employee *employee;
+@property (nonatomic, weak) id<EmployeeEditViewControllerDelegate> delegate;
+
+@end
+
+@protocol EmployeeEditViewControllerDelegate <NSObject>
+
+- (void)employeeEditViewController:(EmployeeEditViewController *)employeeEditViewController didSaveEmployee:(Employee *)employee;
+
+@end
+
+// ---- Implementation -----
+
+#import "EmployeeEditViewController.h"
+
+@implementation EmployeeEditViewController
+
+- (IBAction)cancel:(id)sender
+{
+    [self dismissViewControllerAnimated:YES completion:nil];
+}
+
+- (IBAction)save:(id)sender
+{
+    [self.delegate employeeEditViewController:self didSaveEmployee:self.employee];
+    [self dismissViewControllerAnimated:YES completion:nil];
+}
+
+@end
+```
 
 and set it as class for the view controller you just dropped. Bind the two buttons to the associated actions. This view controller does nothing fancy: It lets the user edit an employee, and notifies its delegate when the edited employee needs to be saved.
 
@@ -136,104 +136,104 @@ and set it as class for the view controller you just dropped. Bind the two butto
 
 Employees are listed by rows in the table view controller `EmployeesViewController`. Add an `EmployeeTableViewCell` class to your project for its cells:
 
-    ```objective-c
-    // ------- Interface -------
-    
-    #import <UIKit/UIKit.h>
-    #import "Employee.h"
-    
-    @interface EmployeeTableViewCell : UITableViewCell
-    
-    @property (nonatomic, strong) Employee *employee;
-    
-    @end
-    
-    // ---- Implementation -----
-    
-    #import "EmployeeTableViewCell.h"
-    
-    @implementation EmployeeTableViewCell
-    
-    @end
-    ```
+```objective-c
+// ------- Interface -------
+
+#import <UIKit/UIKit.h>
+#import "Employee.h"
+
+@interface EmployeeTableViewCell : UITableViewCell
+
+@property (nonatomic, strong) Employee *employee;
+
+@end
+
+// ---- Implementation -----
+
+#import "EmployeeTableViewCell.h"
+
+@implementation EmployeeTableViewCell
+
+@end
+```
     
 In the storyboard file, on the `EmployeesViewController`, select the existing prototype cell and assign it the `EmployeeTableViewCell` reuse identifier as well as the `EmployeeTableViewCell` class. Drop two labels onto the cell, one for the employee name, the other for its birthdate.
 
 Now implement the `EmployeesViewController` class you previously added as follows:
 
-    ```objective-c
-    // ------- Interface -------
+```objective-c
+// ------- Interface -------
 
-    #import <UIKit/UIKit.h>
-    #import "EmployeeEditViewController.h"
+#import <UIKit/UIKit.h>
+#import "EmployeeEditViewController.h"
+
+@interface EmployeesViewController : UITableViewController <EmployeeEditViewControllerDelegate>
+
+@end
+
+// ---- Implementation -----
+
+#import "EmployeesViewController.h"
+
+#import "Employee.h"
+#import "EmployeeTableViewCell.h"
+
+@interface EmployeesViewController ()
+
+@property (nonatomic, strong) NSArray *employees;
+
+@end
+
+@implementation EmployeesViewController
+
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
+{
+    EmployeeEditViewController *employeeEditViewController = segue.destinationViewController;
+    employeeEditViewController.delegate = self;
     
-    @interface EmployeesViewController : UITableViewController <EmployeeEditViewControllerDelegate>
-    
-    @end
-    
-    // ---- Implementation -----
-    
-    #import "EmployeesViewController.h"
-    
-    #import "Employee.h"
-    #import "EmployeeTableViewCell.h"
-    
-    @interface EmployeesViewController ()
-    
-    @property (nonatomic, strong) NSArray *employees;
-    
-    @end
-    
-    @implementation EmployeesViewController
-    
-    - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
-    {
-        EmployeeEditViewController *employeeEditViewController = segue.destinationViewController;
-        employeeEditViewController.delegate = self;
-        
-        if ([segue.identifier isEqualToString:@"addEmployee"]) {
-            employeeEditViewController.employee = [[Employee alloc] init];
-        }
-        else if ([segue.identifier isEqualToString:@"editEmployee"]) {
-            EmployeeTableViewCell *employeeCell = sender;
-            employeeEditViewController.employee = employeeCell.employee;
-        }
+    if ([segue.identifier isEqualToString:@"addEmployee"]) {
+        employeeEditViewController.employee = [[Employee alloc] init];
     }
-    
-    - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
-    {
-        return self.employees.count;
+    else if ([segue.identifier isEqualToString:@"editEmployee"]) {
+        EmployeeTableViewCell *employeeCell = sender;
+        employeeEditViewController.employee = employeeCell.employee;
     }
+}
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
+{
+    return self.employees.count;
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    return [tableView dequeueReusableCellWithIdentifier:@"EmployeeTableViewCell"];
+}
+
+- (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    EmployeeTableViewCell *employeeCell = (EmployeeTableViewCell *)cell;
+    employeeCell.employee = self.employees[indexPath.row];
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
     
-    - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
-    {
-        return [tableView dequeueReusableCellWithIdentifier:@"EmployeeTableViewCell"];
+    EmployeeTableViewCell *employeeCell = (EmployeeTableViewCell *)[tableView cellForRowAtIndexPath:indexPath];
+    [self performSegueWithIdentifier:@"editEmployee" sender:employeeCell];
+}
+
+- (void)employeeEditViewController:(EmployeeEditViewController *)employeeEditViewController didSaveEmployee:(Employee *)employee
+{
+    if (! [self.employees containsObject:employee]) {
+        self.employees = self.employees ? [self.employees arrayByAddingObject:employee] : @[employee];
+        [self.tableView reloadData];
     }
-    
-    - (void)tableView:(UITableView *)tableView willDisplayCell:(UITableViewCell *)cell forRowAtIndexPath:(NSIndexPath *)indexPath
-    {
-        EmployeeTableViewCell *employeeCell = (EmployeeTableViewCell *)cell;
-        employeeCell.employee = self.employees[indexPath.row];
-    }
-    
-    - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
-    {
-        [tableView deselectRowAtIndexPath:indexPath animated:YES];
-        
-        EmployeeTableViewCell *employeeCell = (EmployeeTableViewCell *)[tableView cellForRowAtIndexPath:indexPath];
-        [self performSegueWithIdentifier:@"editEmployee" sender:employeeCell];
-    }
-    
-    - (void)employeeEditViewController:(EmployeeEditViewController *)employeeEditViewController didSaveEmployee:(Employee *)employee
-    {
-        if (! [self.employees containsObject:employee]) {
-            self.employees = self.employees ? [self.employees arrayByAddingObject:employee] : @[employee];
-            [self.tableView reloadData];
-        }
-    }
-    
-    @end
-    ```
+}
+
+@end
+```
     
 The `-prepareForSegue:` method creates a fresh `Employee` instance when the `Add` button is tapped, before displaying it in the edition view controller. The table view lists the available employees (empty at the beginning), stored in the view controller. When the cell is about to be displayed, the corresponding employee is assigned to the cell `employee` property. When an new employee is saved, the table view is reloaded to display it. Finally, the user can tap a cell to edit the associated employee.
     
@@ -292,18 +292,18 @@ There are several ways to define a transformer. As for key paths, transformers a
 
 Since birthdate display is related to employees and does not depend on the employee, we will add a class method on `Employee`. Transformer methods must return either an instance of a `NSFormatter`, `NSValueTransformer`, or of a class conforming to the `HLSTransformer` protocol. We here choose to return a date formatter:
 
-    ```objective-c
-    + (NSDateFormatter *)dateFormatter
-    {
-        static NSDateFormatter *dateFormatter;
-        static dispatch_once_t onceToken;
-        dispatch_once(&onceToken, ^{
-            dateFormatter = [[NSDateFormatter alloc] init];
-            [dateFormatter setDateStyle:NSDateFormatterMediumStyle];
-        });
-        return dateFormatter;
-    }
-    ```
+```objective-c
++ (NSDateFormatter *)dateFormatter
+{
+    static NSDateFormatter *dateFormatter;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        dateFormatter = [[NSDateFormatter alloc] init];
+        [dateFormatter setDateStyle:NSDateFormatterMediumStyle];
+    });
+    return dateFormatter;
+}
+```
     
 Now open the storyboard file, select the birthdate label, and use the Attributes inspector to assign `dateFormatter` as _Bind transformer_ of the birthdate label.
 
@@ -317,17 +317,17 @@ Now run the project again: The date is now correctly displayed.
 
 When you create a person, you can save it without assigning it a name. To trigger the associated KVC-compliant validation method, open the `EmployeeEditViewController` implementation file, and force bound fields to be validated before an employee can be saved:
 
-    ```objective-c
-    - (IBAction)save:(id)sender
-    {
-        if (! [self checkBoundViewHierarchyWithError:NULL]) {
-            return;
-        }
-        
-        [self.delegate employeeEditViewController:self didSaveEmployee:self.employee];
-        [self dismissViewControllerAnimated:YES completion:nil];
+```objective-c
+- (IBAction)save:(id)sender
+{
+    if (! [self checkBoundViewHierarchyWithError:NULL]) {
+        return;
     }
-    ```
+    
+    [self.delegate employeeEditViewController:self didSaveEmployee:self.employee];
+    [self dismissViewControllerAnimated:YES completion:nil];
+}
+```
 
 Note that you must import _CoconutKit.h_ for the `-[UIViewController checkBoundViewHierarchyWithError:]` to be available. This method triggers a recursive validation for all bound fields in the view controller's view, and returns `YES` iff successful. On failure, it returns all validations errors by reference. The returned error information is here ignored by providing `NULL` as parameter.
 
@@ -335,33 +335,33 @@ If you now try to save a new employee without a name, the view controller will n
 
 Instead, we will use an additional concept of CoconutKit bindings: The binding delegate. For each bound view, a class conforming to the `HLSViewBindingDelegate` is searched along the responder chain, starting with the bound view parent. If one is found, it can respond to transformation, validation and update errors. In our case, `EmployeeEditViewController` defines a functional context (the edition of an employee), it therefore makes sense to make it conform to the `HLSViewBindingDelegate` protocol (again, you will need to import `CoconutKit.h`):
 
-    ```objective-c
-    @interface EmployeeEditViewController : UIViewController <HLSViewBindingDelegate>
-    
-    // Same as before
+```objective-c
+@interface EmployeeEditViewController : UIViewController <HLSViewBindingDelegate>
 
-    @end
-    ```
+// Same as before
+
+@end
+```
 
 Now implement the validation-related failure delegate method:
 
-    ```objective-c
-    @implementation EmployeeEditViewController
+```objective-c
+@implementation EmployeeEditViewController
 
-    // Same as before
+// Same as before
 
-    - (void)boundView:(UIView *)boundView checkDidSucceedWithObject:(id)object
-    {
-        boundView.backgroundColor = [UIColor clearColor];
-    }
-    
-    - (void)boundView:(UIView *)boundView checkDidFailWithObject:(id)object error:(NSError *)error
-    {
-        boundView.backgroundColor = [[UIColor redColor] colorWithAlphaComponent:0.4f];
-    }
-    
-    @end
-    ```
+- (void)boundView:(UIView *)boundView checkDidSucceedWithObject:(id)object
+{
+    boundView.backgroundColor = [UIColor clearColor];
+}
+
+- (void)boundView:(UIView *)boundView checkDidFailWithObject:(id)object error:(NSError *)error
+{
+    boundView.backgroundColor = [[UIColor redColor] colorWithAlphaComponent:0.4f];
+}
+
+@end
+```
 
 Build and run the application. When no name is entered for an employee, the text field background should turn red.
 
