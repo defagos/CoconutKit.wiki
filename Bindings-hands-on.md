@@ -37,37 +37,37 @@ We will create a basic application which lists employees, and provides a way to 
 
 To describe an employee, add a new `Employee` class to your project, with the following implementation:
 
-    ```objective-c
-    // ------- Interface -------
+```objective-c
+// ------- Interface -------
 
-    #import <Foundation/Foundation.h>
+#import <Foundation/Foundation.h>
 
-    @interface Employee : NSObject
+@interface Employee : NSObject
 
-    @property (nonatomic, strong) NSString *name;
-    @property (nonatomic, strong) NSDate *birthdate;
+@property (nonatomic, strong) NSString *name;
+@property (nonatomic, strong) NSDate *birthdate;
 
-    @end
-    
-    // ---- Implementation -----
+@end
 
-    @implementation Employee
+// ---- Implementation -----
 
-    - (BOOL)validateName:(NSString **)pName error:(NSError **)pError
-    {
-        if (! pName || (*pName).length == 0) {
-            if (pError) {
-                *pError = [NSError errorWithDomain:@"ch.defagos.BindingsHandsOn"
-                                              code:42
-                                          userInfo:@{ NSLocalizedDescriptionKey : @"The name is mandatory" }];
-            }
-            return NO;
+@implementation Employee
+
+- (BOOL)validateName:(NSString **)pName error:(NSError **)pError
+{
+    if (! pName || (*pName).length == 0) {
+        if (pError) {
+            *pError = [NSError errorWithDomain:@"ch.defagos.BindingsHandsOn"
+                                          code:42
+                                      userInfo:@{ NSLocalizedDescriptionKey : @"The name is mandatory" }];
         }
-        return YES;
+        return NO;
     }
+    return YES;
+}
 
-    @end
-    ```
+@end
+```
     
 An employee is simply described by a name and a birthdate. Since an employee must have a name, we implement a corresponding KVC-compliant validation method ensuring this information is not missing. For the sake of simplicity, the returned error is defined using dummy constants. In production applications, you should always cleanly separate your errors into domains with associated error codes using named constants.
 
