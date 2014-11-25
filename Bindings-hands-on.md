@@ -37,6 +37,7 @@ We will create a basic application which lists employees, and provides a way to 
 
 To describe an employee, add a new `Employee` class to your project, with the following implementation:
 
+    ```objective-c
     // ------- Interface -------
 
     #import <Foundation/Foundation.h>
@@ -66,6 +67,7 @@ To describe an employee, add a new `Employee` class to your project, with the fo
     }
 
     @end
+    ```
     
 An employee is simply described by a name and a birthdate. Since an employee must have a name, we implement a corresponding KVC-compliant validation method ensuring this information is not missing. For the sake of simplicity, the returned error is defined using dummy constants. In production applications, you should always cleanly separate your errors into domains with associated error codes using named constants.
 
@@ -87,6 +89,7 @@ Draw a second segue from `EmployeesViewController` to `EmployeeEditViewControlle
 
 Now add a new class `EmployeeEditViewController` with the following implementation:
 
+    ```objective-c
     // ------- Interface -------
     
     #import <UIKit/UIKit.h>
@@ -125,6 +128,7 @@ Now add a new class `EmployeeEditViewController` with the following implementati
     }
     
     @end
+    ```
 
 and set it as class for the view controller you just dropped. Bind the two buttons to the associated actions. This view controller does nothing fancy: It lets the user edit an employee, and notifies its delegate when the edited employee needs to be saved.
 
@@ -132,6 +136,7 @@ and set it as class for the view controller you just dropped. Bind the two butto
 
 Employees are listed by rows in the table view controller `EmployeesViewController`. Add an `EmployeeTableViewCell` class to your project for its cells:
 
+    ```objective-c
     // ------- Interface -------
     
     #import <UIKit/UIKit.h>
@@ -150,11 +155,13 @@ Employees are listed by rows in the table view controller `EmployeesViewControll
     @implementation EmployeeTableViewCell
     
     @end
+    ```
     
 In the storyboard file, on the `EmployeesViewController`, select the existing prototype cell and assign it the `EmployeeTableViewCell` reuse identifier as well as the `EmployeeTableViewCell` class. Drop two labels onto the cell, one for the employee name, the other for its birthdate.
 
 Now implement the `EmployeesViewController` class you previously added as follows:
 
+    ```objective-c
     // ------- Interface -------
 
     #import <UIKit/UIKit.h>
@@ -226,6 +233,7 @@ Now implement the `EmployeesViewController` class you previously added as follow
     }
     
     @end
+    ```
     
 The `-prepareForSegue:` method creates a fresh `Employee` instance when the `Add` button is tapped, before displaying it in the edition view controller. The table view lists the available employees (empty at the beginning), stored in the view controller. When the cell is about to be displayed, the corresponding employee is assigned to the cell `employee` property. When an new employee is saved, the table view is reloaded to display it. Finally, the user can tap a cell to edit the associated employee.
     
@@ -284,6 +292,7 @@ There are several ways to define a transformer. As for key paths, transformers a
 
 Since birthdate display is related to employees and does not depend on the employee, we will add a class method on `Employee`. Transformer methods must return either an instance of a `NSFormatter`, `NSValueTransformer`, or of a class conforming to the `HLSTransformer` protocol. We here choose to return a date formatter:
 
+    ```objective-c
     + (NSDateFormatter *)dateFormatter
     {
         static NSDateFormatter *dateFormatter;
@@ -294,6 +303,7 @@ Since birthdate display is related to employees and does not depend on the emplo
         });
         return dateFormatter;
     }
+    ```
     
 Now open the storyboard file, select the birthdate label, and use the Attributes inspector to assign `dateFormatter` as _Bind transformer_ of the birthdate label.
 
@@ -307,6 +317,7 @@ Now run the project again: The date is now correctly displayed.
 
 When you create a person, you can save it without assigning it a name. To trigger the associated KVC-compliant validation method, open the `EmployeeEditViewController` implementation file, and force bound fields to be validated before an employee can be saved:
 
+    ```objective-c
     - (IBAction)save:(id)sender
     {
         if (! [self checkBoundViewHierarchyWithError:NULL]) {
@@ -316,6 +327,7 @@ When you create a person, you can save it without assigning it a name. To trigge
         [self.delegate employeeEditViewController:self didSaveEmployee:self.employee];
         [self dismissViewControllerAnimated:YES completion:nil];
     }
+    ```
 
 Note that you must import _CoconutKit.h_ for the `-[UIViewController checkBoundViewHierarchyWithError:]` to be available. This method triggers a recursive validation for all bound fields in the view controller's view, and returns `YES` iff successful. On failure, it returns all validations errors by reference. The returned error information is here ignored by providing `NULL` as parameter.
 
@@ -323,14 +335,17 @@ If you now try to save a new employee without a name, the view controller will n
 
 Instead, we will use an additional concept of CoconutKit bindings: The binding delegate. For each bound view, a class conforming to the `HLSViewBindingDelegate` is searched along the responder chain, starting with the bound view parent. If one is found, it can respond to transformation, validation and update errors. In our case, `EmployeeEditViewController` defines a functional context (the edition of an employee), it therefore makes sense to make it conform to the `HLSViewBindingDelegate` protocol (again, you will need to import `CoconutKit.h`):
 
+    ```objective-c
     @interface EmployeeEditViewController : UIViewController <HLSViewBindingDelegate>
     
     // Same as before
 
     @end
+    ```
 
 Now implement the validation-related failure delegate method:
 
+    ```objective-c
     @implementation EmployeeEditViewController
 
     // Same as before
@@ -346,6 +361,7 @@ Now implement the validation-related failure delegate method:
     }
     
     @end
+    ```
 
 Build and run the application. When no name is entered for an employee, the text field background should turn red.
 
