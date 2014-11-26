@@ -97,7 +97,7 @@ Now add a new class `EmployeeEditViewController` with the following implementati
 
 @protocol EmployeeEditViewControllerDelegate;
 
-@interface EmployeeEditViewController : UIViewController
+@interface EmployeeEditViewController : UIViewController <UITextFieldDelegate>
 
 @property (nonatomic, strong) Employee *employee;
 @property (nonatomic, weak) id<EmployeeEditViewControllerDelegate> delegate;
@@ -116,6 +116,12 @@ Now add a new class `EmployeeEditViewController` with the following implementati
 
 @implementation EmployeeEditViewController
 
+- (BOOL)textFieldShouldReturn:(UITextField *)textField
+{
+    [textField resignFirstResponder];
+    return YES;
+}
+
 - (IBAction)cancel:(id)sender
 {
     [self dismissViewControllerAnimated:YES completion:nil];
@@ -130,7 +136,7 @@ Now add a new class `EmployeeEditViewController` with the following implementati
 @end
 ```
 
-and set it as class for the view controller you just dropped. Bind the two buttons to the associated actions. This view controller does nothing fancy: It lets the user edit an employee, and notifies its delegate when the edited employee needs to be saved.
+and set it as class for the view controller you just dropped. Bind the two buttons to the associated actions. This view controller does nothing fancy: It lets the user edit an employee, and notifies its delegate when the edited employee needs to be saved. Text fields should register as delegates so that keyboard dismissal is properly handled.
 
 ## Listing employees
 
@@ -250,7 +256,9 @@ Now that the application skeleton is in place, we can start binding fields to ed
 
 ## Bindings for employee edition
 
-In the storyboard file, on `EmployeeEditViewController`'s view, drop a text field and a date picker (displaying only a day, month and year) to edit the employee name and birthdate. Thanks to CoconutKit bindings, connecting them to the underlying model values is a matter of settings a few parameters in Interface Builder. These parameters are available from the Xcode Attributes inspector, and begin with _Bind_:
+In the storyboard file, on `EmployeeEditViewController`'s view, drop a text field and a date picker (displaying only a day, month and year) to edit the employee name and birthdate. Set the view controller as text field delegate.
+
+Thanks to CoconutKit bindings, connecting these controls to the underlying model values is a matter of settings a few parameters in Interface Builder. Binding parameters are available from the Xcode Attributes inspector, and begin with _Bind_:
 
 ![Properties](images/bindings-hands-on-properties.jpg)
 
@@ -343,7 +351,7 @@ If you now try to save a new employee without a name, the view controller will n
 Instead, we will use an additional concept of CoconutKit bindings: The binding delegate. For each bound view, a class conforming to the `HLSViewBindingDelegate` is searched along the responder chain, starting with the bound view parent. If one is found, it can respond to transformation, validation and update errors. In our case, `EmployeeEditViewController` defines a functional context (the edition of an employee), it therefore makes sense to make it conform to the `HLSViewBindingDelegate` protocol (again, you will need to import `CoconutKit.h`):
 
 ```objective-c
-@interface EmployeeEditViewController : UIViewController <HLSViewBindingDelegate>
+@interface EmployeeEditViewController : UIViewController <HLSViewBindingDelegate, UITextFieldDelegate>
 
 // Same as before
 
