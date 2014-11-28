@@ -1,3 +1,5 @@
+<p align="center"><img src="images/coconutkit-header.png"/></p>
+
 # Introduction
 
 CoconutKit is a library of rock-solid components with clean, simple and well-documented interfaces. These components are meant to make you more productive by eliminating most of the boilerplate code you need to write every day as an iOS developer, filling many gaps left open by iOS system frameworks.
