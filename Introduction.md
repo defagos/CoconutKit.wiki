@@ -1,4 +1,4 @@
-## What is CoconutKit?
+# Introduction
 
 CoconutKit is a library of rock-solid components with clean, simple and well-documented interfaces. These components are meant to make you more productive by eliminating most of the boilerplate code you need to write every day as an iOS developer, filling many gaps left open by iOS system frameworks.
 
@@ -77,7 +77,7 @@ To solve all above issues, CoconutKit introduces the `HLSAnimation` class, which
 
 <p align="center"><img src="images/animations.gif"/></p>
 
-### Localization
+## Localization
 
 Usually, users change the language of an application by opening the system preferences and changing their device language, which is a rather slow and inconvenient process. Wouldn't it be nice if users could change the language at runtime, without the need to leave the application?
 
