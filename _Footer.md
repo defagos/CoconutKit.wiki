@@ -1,0 +1,1 @@
+![logo](images/coconutkit-header.png)
