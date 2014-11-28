@@ -75,7 +75,7 @@ An employee is simply described by a name and a birthdate. Since an employee mus
 
 Open the generated storyboard file and remove its contents. Also remove the generated `ViewController` class from the project. In the following, we will create the following storyboard layout:
 
-![Storyboard](images/bindings-hands-on-storyboard.jpg)
+<p align="center"><img src="images/bindings-hands-on-storyboard.jpg"/></p>
 
 Drop a navigation controller onto the storyboard and set it as _Initial view controller_ using the Attributes inspector. Add an `EmployeesViewController` class, inheriting from `UITableViewController`, and set it as navigation root view controller class. Its table view will list employees.
 
@@ -260,14 +260,14 @@ In the storyboard file, on `EmployeeEditViewController`'s view, drop a text fiel
 
 Thanks to CoconutKit bindings, connecting these controls to the underlying model values is a matter of settings a few parameters in Interface Builder. Binding parameters are available from the Xcode Attributes inspector, and begin with _Bind_:
 
-![Properties](images/bindings-hands-on-properties.jpg)
+<p align="center"><img src="images/bindings-hands-on-properties.jpg"/></p>
 
 The most important attribute to set is _Bind Key Path_ which, as its name suggests, provides the key path a view must be bound to:
 
 * To bind the text field to the employee `name` property, select it and set _Bind Key Path_ to `employee.name`
 * To bind the date date picker to the employee `birthdate` property, select it and set _Bind Key Path_ to `employee.birthdate`
     
-![Employee name](images/bindings-hands-on-employee-name.jpg)
+<p align="center"><img src="images/bindings-hands-on-employee-name.jpg"/></p>
 
 Each view is now associated with the corresponding property of the `employee` made available by `EmployeeEditViewController`. Bindings are resolved at runtime by climbing up the responder chain, starting from each bound view parent, looking for the first responder for which the key path makes sense. In the present case, lookup will find `EmployeeEditViewController` and its `employee` property as perfect match and will bind to it.
 
@@ -287,7 +287,7 @@ CoconutKit provides an in-app debugging overlay displaying information about bou
     
 before resuming. If you display the overlay while `EmployeesViewController` is visible, you should get the following result:
 
-![Debugging overlay](images/bindings-hands-on-debugging-overlay.jpg)
+<p align="center"><img src="images/bindings-hands-on-debugging-overlay.jpg"/></p>
 
 Bound views are highlighted with a color corresponding to their status:
 
@@ -297,7 +297,7 @@ Bound views are highlighted with a color corresponding to their status:
 
 By tapping on a view, you get various information about the binding status and the involved objects. More importantly, you can discover the reason why a binding failed. 
 
-![Debugging information](images/bindings-hands-on-debugging-information.jpg)
+<p align="center"><img src="images/bindings-hands-on-debugging-information.jpg"/></p>
 
 As expected, the name label is correctly bound while the birthdate label is not. Tap on the red birthdate label to discover that a transformer is missing. Labels namely cannot natively display dates, since there is no standard way to display them as a string. A transformer is therefore required.
 
@@ -322,11 +322,11 @@ Since birthdate display is related to employees and does not depend on the emplo
     
 Now open the storyboard file, select the birthdate label, and use the Attributes inspector to assign `dateFormatter` as _Bind transformer_ of the birthdate label.
 
-![Transformer](images/bindings-hands-on-transformer.jpg)
+<p align="center"><img src="images/bindings-hands-on-transformer.jpg"/></p>
 
 Now run the project again: The date is now correctly displayed.
 
-![Correct bindings](images/bindings-hands-on-correct-bindings.jpg)
+<p align="center"><img src="images/bindings-hands-on-correct-bindings.jpg"/></p>
 
 ## Validation
 
@@ -380,8 +380,7 @@ Now implement the validation-related failure delegate method:
 
 Build and run the application. When no name is entered for an employee, the text field background should turn red.
 
-![Validation error](images/bindings-hands-on-validation-error.jpg)
-
+<p align="center"><img src="images/bindings-hands-on-validation-error.jpg"/></p>
 
 ## Wrapping up
 
