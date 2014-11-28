@@ -59,11 +59,11 @@ CoconutKit containers sadly cannot benefit from the same tight integration with 
 
 By combining placeholder view controllers as well as stack controllers (and also UIKit containers if you want), you can build your view controller hierarchy entirely using storyboards. For example, the CoconutKit demo contains an example where a placeholder view controller is displayed within a stack controller:
 
-![CoconutKit demo storyboard design](images/design-storyboard-intro.png)
+<p align="center"><img src="images/design-storyboard-intro.png"/></p>
 
 When run, the stack controller displays a placeholder view controller, whose left child is already loaded:
 
-![CoconutKit demo storyboard design](images/final-result-storyboard-intro.png)
+<p align="center"><img src="images/final-result-storyboard-intro.png"/></p>
 
 By clicking on the `1` and `2` buttons on the left, other view controllers can be displayed on the right. Two buttons at the bottom can be used to push another view controller on top of the placeholder view controller, either using a push animation or a cover animation.
 
@@ -75,11 +75,11 @@ By clicking on the `1` and `2` buttons on the left, other view controllers can b
 #### Remarks
 
 * Storyboards let you add a special kind of view called *Container View*, which directly embeds a view controller:
-![CoconutKit demo storyboard design](images/storyboard-built-in-containerview.png)  
+<p align="center"><img src="images/storyboard-built-in-containerview.png"/></p>
 This is similar to what `HLSPlaceholderViewController` does, but you still have to manage the parent - child view controller relationship yourself, and there is no way to replace the currently displayed view controller.
 
 * Custom segues also appear in Interface Builder:
-![CoconutKit demo storyboard design](images/storyboard-custom-segues.png)
+<p align="center"><img src="images/storyboard-custom-segues.png"/></p>
 All built-in CoconutKit transition animations are available through corresponding segues. You can still implement `-performSegueWithIdentifier:sender:` to customise transition properties if you prefer
 
 ## Custom transition animations
@@ -117,4 +117,4 @@ CoconutKit introduces on all UIKit and CoconutKit containers an `autorotationMod
 
 When children are involved, all must support the new orientation so that autorotation can occur. If children are not involved, the container will decide alone. When a CoconutKit container rotates, all child view controllers which do not match the new orientation keep an orientation they support. In the example below (taken from the CoconutKit demo project), a view controller supporting only the portrait orientation is pushed into a stack container in portrait orientation, but which can freely rotate. When the stack container is rotated into landscape orientation, the child view controller remains in portrait orientation:
 
-![Design children](images/container-children-autorotation.png)
+<p align="center"><img src="images/container-children-autorotation.png"/></p>
