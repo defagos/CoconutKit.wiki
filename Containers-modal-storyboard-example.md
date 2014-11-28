@@ -1,4 +1,4 @@
-# Containers - Presenting a view controller like a modal (storyboards)
+# Containers - Modal-like presentation (storyboards)
 
 In this example, we implement the same modal-like behavior as in [another example](Containers-modal-example), this time using storyboards.
 
