@@ -301,6 +301,12 @@ By tapping on a view, you get various information about the binding status and t
 
 As expected, the name label is correctly bound while the birthdate label is not. Tap on the red birthdate label to discover that a transformer is missing. Labels namely cannot natively display dates, since there is no standard way to display them as a string. A transformer is therefore required.
 
+#### Remark
+
+For convenience, you can define an alias for the above debugger command in your `.lldbinit` file, e.g.:
+
+    command alias coconutkit_show_bindings expr {(void)[UIView showBindingsDebugOverlay];}
+
 ## Transformers
 
 There are several ways to define a transformer. As for key paths, transformers are searched along the responder chain, but also on the model object carrying the property which is bound (here `Employee`, since we are binding to `birthdate`). Note that transformers are searched among instance methods, but also among class methods.
