@@ -31,6 +31,22 @@ to retrieve all dependencies. Then open the generated workspace.
 
 If you have never used CocoaPods, visit the [official website](http://cocoapods.org/) for installation instructions and more information about the `Podfile` syntax.
 
+## Xcode setup
+
+When resolving bindings, key paths are tested for validity, which might lead to `NSUnknownKeyException` exceptions being thrown. This is especially annoying when you have set an exception breakpoint, but there is fortunately a workaround:
+
+* Install the LLDB script available [here](http://chen.do/blog/2013/09/30/selectively-ignoring-objective-c-exceptions-in-xcode/), which makes it possible to ignore exceptions by name or class
+* Edit your exception breakpoint
+* Set exception type to Objective-C
+* Add the following debugger command to ignore `NSUnknownKeyException` exceptions:
+    
+        ignore_specified_objc_exceptions name:NSUnknownKeyException
+    
+
+<p align="center"><img src="images/bindings-hands-on-exception-setup.jpg"/></p>
+
+Now the debugger will automatically continue when an `NSUnknownKeyException` exception is being thrown.
+
 ## The model
 
 We will create a basic application which lists employees, and provides a way to create new ones. For the sake of simplicity, its design will be kept as minimalist as possible.
